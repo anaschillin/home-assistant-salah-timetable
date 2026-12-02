@@ -13,9 +13,18 @@ def tsv(rows):
     for row_number, row in enumerate(rows):
         for column_number, (token, score) in enumerate(row):
             fields = [
-                5, 1, 1, 1, row_number + 1, column_number + 1,
-                20 + column_number * 100, 20 + row_number * 40,
-                60, 20, score, token,
+                5,
+                1,
+                1,
+                1,
+                row_number + 1,
+                column_number + 1,
+                20 + column_number * 100,
+                20 + row_number * 40,
+                60,
+                20,
+                score,
+                token,
             ]
             lines.append("\t".join(map(str, fields)))
     return "\n".join(lines)
@@ -38,9 +47,7 @@ def test_recognises_explicit_dates_and_missing_marker():
 
 def test_day_numbers_require_explicit_date_range():
     rows = [[("1", 99), *ROWS[0][1:]], [("2", 99), *ROWS[1][1:]]]
-    assert "2027-01-02,06:11," in table_csv(
-        tsv(rows), HEADERS, FIRST, 2, day_only=True
-    )
+    assert "2027-01-02,06:11," in table_csv(tsv(rows), HEADERS, FIRST, 2, day_only=True)
     with pytest.raises(ValueError, match="date range"):
         table_csv(tsv(rows), HEADERS, date(2027, 1, 2), 2, day_only=True)
 
