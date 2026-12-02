@@ -13,7 +13,7 @@ currently approved publication.
 2. Choose the timetable type and Gregorian year printed on the publication.
    PDF uploads support annual, monthly and Ramadan layouts; URL sources also
    accept CSV. A manual CSV can be annual, Ramadan or cross-year. Only
-   [listed PDF layouts](#supported-pdf-layouts) are recognised; there is no OCR.
+   [listed PDF layouts](#supported-pdf-layouts) are recognised; there is no native OCR.
 3. Check the date column, time format and every prayer mapping against the
    publication. Leave unpublished fields unselected. An earlier approved
    manual CSV mapping may be suggested as described [below](#configuration-fields-and-defaults).
