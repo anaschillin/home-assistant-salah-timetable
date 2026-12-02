@@ -102,8 +102,7 @@ def table_csv(
     writer.writerow(headers)
     for offset, row in enumerate(rows):
         if any(
-            abs(word[0] - centre) > spacing * 0.30
-            for word, centre in zip(row, centres)
+            abs(word[0] - centre) > spacing * 0.30 for word, centre in zip(row, centres)
         ):
             raise ValueError("OCR columns are not consistently aligned")
         expected = first_date + timedelta(days=offset)
@@ -124,7 +123,9 @@ def table_csv(
             elif TIME.fullmatch(token):
                 cells.append(token)
             else:
-                raise ValueError("OCR cell is not a 24-hour HH:MM time or explicit dash")
+                raise ValueError(
+                    "OCR cell is not a 24-hour HH:MM time or explicit dash"
+                )
         writer.writerow([expected.isoformat(), *cells])
     return output.getvalue()
 
@@ -182,7 +183,7 @@ def main() -> int:
             args.rows,
             day_only=args.day_only,
         )
-    except (ImportError, OSError, ValueError, OverflowError, subprocess.TimeoutExpired):
+    except ImportError, OSError, ValueError, OverflowError, subprocess.TimeoutExpired:
         print(
             "OCR rejected the image or the local engine is unavailable. "
             "Check Pillow/Tesseract, crop, dates, columns and image quality. "
