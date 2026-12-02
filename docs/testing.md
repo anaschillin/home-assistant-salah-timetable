@@ -377,8 +377,12 @@ On a **pull request**, the Validate workflow:
 1. Runs the candidate card in Chromium and captures 16 PNG screenshots.
 2. Checks out the **current base branch HEAD** in a separate directory.
    The workflow logs the resolved baseline commit SHA for reproducibility.
-3. Runs the same browser smoke test on the base branch on the same CI runner,
-   ensuring the same installed Chrome and system fonts.
+3. Copies the candidate's browser test fixtures into the baseline checkout and
+   runs the same smoke test against the base production frontend on the same
+   CI runner. This keeps the assertions, Chrome and system fonts consistent
+   across both captures without replacing baseline production code. Fixture
+   changes must remain compatible with the base revision; a failed baseline
+   smoke test still fails CI.
 4. Compares each candidate/base screenshot with
    `node scripts/compare_screenshots.mjs BASE_DIR CURRENT_DIR`.
    Dimensions must match. A pixel counts as changed only if one RGBA
