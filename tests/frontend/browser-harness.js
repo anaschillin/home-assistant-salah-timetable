@@ -328,8 +328,16 @@ try {
       return {selector, delta: a && b ? Math.abs(a.top - b.top) : null};
     });
     const aligned = panelColumns === 1 || measured.every(row => row.delta !== null && row.delta <= 2);
-    const topAligned = pair.length === 2 && pair.every(panel =>
-      getComputedStyle(panel).justifyContent === "flex-start");
+    // Measure the visible label against the panel's content edge. Normal block
+    // flow also starts at the top; justify-content alone cannot prove alignment.
+    const topAligned = pair.length === 2 && pair.every(panel => {
+      const label = panel.querySelector(".label");
+      const style = getComputedStyle(panel);
+      const top = panel.getBoundingClientRect().top +
+        Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.paddingTop);
+      return label && Math.abs(label.getBoundingClientRect().top - top -
+        Number.parseFloat(getComputedStyle(label).marginTop)) <= 2;
+    });
     const timeAnchored = !kiosk_mode || pair.every(panel =>
       Math.abs(Number.parseFloat(getComputedStyle(panel.querySelector(".prayer-times")).marginTop)) <= 1);
     const label = `paired ${detail_level}${kiosk_mode ? " kiosk" : ""} ${now === time(4, 50) ? "upcoming" : "previous"} Jamaat rows align`;
