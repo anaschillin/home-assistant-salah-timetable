@@ -4,7 +4,7 @@ Pinned PDF parser dependency: <!-- docs:pypdf -->6.21.4<!-- /docs:pypdf --> (fro
 
 Pinned compatibility targets: Home Assistant <!-- docs:homeassistant_min -->2026.10.0<!-- /docs:homeassistant_min --> (minimum) and <!-- docs:homeassistant_tested -->2026.10.4<!-- /docs:homeassistant_tested --> (pinned current).
 
-This is the authoritative inventory of automated tests and where to add new ones. Paths are relative to the repository root. The 56 Python test modules are grouped by the behaviour they protect, not by test framework. All 22 Node unit test modules live in `tests/frontend/` alongside the browser smoke harness. The root `tests/conftest.py` supplies shared pytest fixtures and configuration for every nested Python module.
+This is the authoritative inventory of automated tests and where to add new ones. Paths are relative to the repository root. The 57 Python test modules are grouped by the behaviour they protect, not by test framework. All 22 Node unit test modules live in `tests/frontend/` alongside the browser smoke harness. The root `tests/conftest.py` supplies shared pytest fixtures and configuration for every nested Python module.
 
 ## Run and debug
 
@@ -64,7 +64,7 @@ The suite is intentionally grouped at one domain level rather than making single
 
 `tests/tooling/test_suite_inventory.py` runs in normal pytest CI and fails if a Python/Node test module is missing from this inventory, a module is listed twice, the count is stale, or a category guide is absent. Whenever a module is added, moved, or removed, update the inventory table and relevant guide in the same PR.
 
-## Python test modules (56)
+## Python test modules (57)
 
 The files below are the complete set of pytest test modules. When adding a regression, extend the relevant existing module before introducing a second module for the same responsibility.
 
@@ -104,6 +104,7 @@ The files below are the complete set of pytest test modules. When adding a regre
 | | `test_mosque_b_annual_parser.py` | Mosque B annual PDF parsing |
 | | `test_mosque_b_ramadan_layout.py` | Mosque B Ramadan PDF adapter |
 | | `test_pdf_auto_detect.py` | PDF layout detection and unsupported formats |
+| | `test_ocr_timetable.py` | Offline OCR table geometry, date, time and confidence validation |
 | | `test_pdf_parser.py` | Isolated PDF extraction, bounds and parsing |
 | | `test_pdf_worker_unit.py` | In-process worker branches and error handling |
 | **ramadan** | `test_ramadan.py` | Ramadan timetable rules and activation |
