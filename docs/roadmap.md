@@ -54,7 +54,7 @@ release from features in a published tag.
 
 - **Automated publication discovery:** investigate sources beyond user-configured URL templates only with explicit review and no guessed publisher URLs.
 - **Cross-year PDF/URL imports:** extend the bounded manual CSV cross-year workflow to other source formats after reviewing date and replacement semantics.
-- **Scanned PDF/OCR recognition:** assess a securely isolated, reviewable OCR workflow separately from currently supported text-based PDF parsing.
+- **Direct image and scanned PDF imports:** investigate a Home Assistant OS-compatible local OCR engine, source-image provenance and a cell-by-cell review flow. The experimental offline picture-to-CSV helper does not constitute native upload support.
 - **Arabic and integration translations:** additional setup/entity translations and Arabic wording review are on hold; the card's existing bilingual/RTL capabilities are not a substitute for integration-wide translations.
 - **Islamic history companion:** research only until date authenticity, editorial scope and rights are resolved; see the [source audit](../research/islamic-history/islamic-history-source-audit.md).
 - **Location-based holiday activation:** explore only after predictable manual holiday profiles, with consent and card/reminder isolation.

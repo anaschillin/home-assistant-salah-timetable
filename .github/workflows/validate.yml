@@ -175,6 +175,13 @@ jobs:
       - name: Record visual baseline commit
         if: github.event_name == 'pull_request'
         run: git -C visual-baseline rev-parse HEAD
+      - name: Use the same browser fixtures for both revisions
+        if: github.event_name == 'pull_request'
+        run: |
+          # Only test files are copied; the baseline production frontend stays
+          # at the checked-out base revision. Fixture/assertion fixes must be
+          # applied equally to both sides of the pixel comparison.
+          cp -a tests/frontend/. visual-baseline/tests/frontend/
       - name: Capture baseline screenshots in the same runner
         if: github.event_name == 'pull_request'
         working-directory: visual-baseline

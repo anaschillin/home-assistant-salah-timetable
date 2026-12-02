@@ -13,7 +13,7 @@ currently approved publication.
 2. Choose the timetable type and Gregorian year printed on the publication.
    PDF uploads support annual, monthly and Ramadan layouts; URL sources also
    accept CSV. A manual CSV can be annual, Ramadan or cross-year. Only
-   [listed PDF layouts](#supported-pdf-layouts) are recognised; there is no OCR.
+   [listed PDF layouts](#supported-pdf-layouts) are recognised; there is no native OCR.
 3. Check the date column, time format and every prayer mapping against the
    publication. Leave unpublished fields unselected. An earlier approved
    manual CSV mapping may be suggested as described [below](#configuration-fields-and-defaults).
@@ -56,6 +56,42 @@ For a publication crossing December–January, select **Cross-year** and enter
 its first Gregorian year. It must contain dates in both adjacent years and span
 at most 366 calendar days. Review the [cross-year replacement rules and downgrade
 limit](#remaining-limits) before approving.
+
+### Experimental local picture-to-CSV helper
+
+The repository includes a separate command-line helper for **cropped PNG and
+JPEG images**. It is not a Home Assistant upload option and does not run inside
+Home Assistant Core. It uses a locally installed Tesseract executable with
+English language data and Python with Pillow; neither dependency is installed
+by HACS. No image or prayer times are sent to an online service.
+
+From a repository checkout, crop a copy of the image to the rectangular data
+rows only (no headings, notes or decorative material). Supply the exact
+physical columns from left to right, starting with Date, the first published
+Gregorian date and the number of rows. For example:
+
+```sh
+python scripts/ocr_timetable.py timetable.png --columns Date,fajr_begin,isha_start --first-date 2027-01-01 --rows 31 > candidate.csv
+```
+
+Add `--day-only` when the first column contains only Gregorian day numbers,
+rather than ISO dates. The remaining cells must be explicit 24-hour HH:MM
+times or printed dashes. The helper rejects incomplete grids, low-confidence
+words, misaligned columns, invalid times and unexpected dates. It does not
+repair digits, fill omitted cells or infer AM/PM. Even high-confidence OCR
+can misread valid-looking times: inspect **every** output value and physical
+column against the original before importing the CSV.
+
+The output is an unverified CSV, not an approved publication. Retain the
+original image yourself; Home Assistant stores the resulting CSV provenance,
+not the image. Import it through the normal mapping and explicit approval
+flow only after checking replacement scope. In particular, importing a
+single monthly image as an Annual CSV would replace the entire annual
+source; combine and verify all applicable months first instead.
+
+Scanned PDF conversion, direct image uploads, arbitrary layouts, multi-line
+cells and recognition of 12-hour mosque-specific conventions are not yet
+supported by this helper.
 
 ### Add an HTTPS source
 
